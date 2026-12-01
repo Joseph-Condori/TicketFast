@@ -90,3 +90,6 @@ npm run build
 - [Manual de Uso de GitHub y GitFlow](docs/manual-github.md)
 - [Documentación Técnica de Pipelines CI/CD y Evolución v1 → v2 → v3](docs/ci-cd-pipelines.md)
 - [Manual de Usuario de TicketFast](docs/manual-usuario-ticketfast.md)
+
+## Registro de Versiones
+- v1.0.1: Validacion de flujo GitFlow (develop -> PR QA -> main) y pipelines CI/CD.
