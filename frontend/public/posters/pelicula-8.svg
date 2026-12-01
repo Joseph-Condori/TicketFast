@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" fill="none">
+  <defs>
+    <style>
+      .warm-glow { animation: warmGlow 6.5s ease-in-out infinite; transform-origin: 400px 485px; }
+      .tram-glide { animation: tramGlide 7s ease-in-out infinite alternate; }
+      @keyframes warmGlow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+      @keyframes tramGlide { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+      @media (prefers-reduced-motion: reduce) { .warm-glow, .tram-glide { animation: none; } }
+    </style>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140b0e" />
+      <stop offset="52%" stop-color="#2e1517" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="sunset8" cx="50%" cy="41%" r="42%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.82" />
+      <stop offset="48%" stop-color="#f59e0b" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bottomFade8" x1="0" y1="780" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0" />
+      <stop offset="60%" stop-color="#09090b" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.98" />
+    </linearGradient>
+    <filter id="glow8" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg8)" />
+  <circle class="warm-glow" cx="400" cy="485" r="325" fill="url(#sunset8)" filter="url(#glow8)" />
+  <circle cx="400" cy="485" r="126" fill="#fbbf24" opacity="0.28" />
+  <path d="M0 730 L120 640 L225 675 L330 605 L455 675 L575 620 L695 660 L800 625 L800 1200 L0 1200 Z" fill="#180c10" />
+  <g class="tram-glide">
+    <rect x="306" y="625" width="188" height="114" rx="18" fill="#271419" stroke="#fbbf24" stroke-width="2.5" />
+    <rect x="332" y="648" width="38" height="44" rx="5" fill="#fde68a" opacity="0.88" />
+    <rect x="381" y="648" width="38" height="44" rx="5" fill="#fde68a" opacity="0.88" />
+    <rect x="430" y="648" width="38" height="44" rx="5" fill="#fde68a" opacity="0.88" />
+  </g>
+  <line x1="0" y1="754" x2="800" y2="754" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="2.5" />
+  <rect width="800" height="1200" fill="url(#bottomFade8)" />
+  <line x1="230" y1="958" x2="570" y2="958" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="400" y="1020" text-anchor="middle" fill="#f4f4f5" font-family="system-ui, sans-serif" font-size="48" font-weight="900" letter-spacing="5">CARTAS DESDE</text>
+  <text x="400" y="1078" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="8">LISBOA</text>
+  <text x="400" y="1126" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="4">DRAMA · ROMANCE · M. VASCONCELOS</text>
+</svg>

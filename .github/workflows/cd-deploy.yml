@@ -1,0 +1,102 @@
+name: CD Deploy — Empaquetado y Publicación de Artefactos
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Descomentar estos permisos si se habilita el job opcional de despliegue a GitHub Pages:
+# permissions:
+#   contents: read
+#   pages: write
+#   id-token: write
+
+jobs:
+  build-and-package:
+    name: Build Producción (Backend JAR + Frontend Dist)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17 (Temurin) y caché Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Configurar Node.js 20 y caché npm
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Dar permisos a Maven Wrapper y empaquetar Backend
+        working-directory: backend
+        run: |
+          chmod +x mvnw
+          ./mvnw -DskipTests package
+
+      - name: Instalar dependencias y compilar Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publicar artefacto Backend (.jar)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ticketfast-backend-jar
+          path: backend/target/*.jar
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar artefacto Frontend (dist)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ticketfast-frontend-dist
+          path: frontend/dist/frontend/browser
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Generar resumen de despliegue en GitHub Actions
+        run: |
+          echo "## Despliegue continuo TicketFast" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Rama:** \`${GITHUB_REF_NAME}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Commit:** \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Artefacto Backend:** \`ticketfast-backend-jar\` (\`backend/target/*.jar\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Artefacto Frontend:** \`ticketfast-frontend-dist\` (\`frontend/dist/frontend/browser\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Próximo paso opcional (GitHub Pages / Servidor)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Para publicar automáticamente el frontend en GitHub Pages, activa Pages en **Settings -> Pages -> Source: GitHub Actions** y habilita el job comentado \`deploy-pages\` en este workflow." >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------------------
+  # Job opcional para despliegue estático del Frontend en GitHub Pages:
+  # 1. En GitHub: Settings -> Pages -> Source: "GitHub Actions".
+  # 2. Descomentar el bloque `permissions` arriba y este job completo.
+  # 3. Ajustar `--base-href` en `ng build` si el repositorio no usa dominio raíz.
+  # ---------------------------------------------------------------------------
+  # deploy-pages:
+  #   name: Desplegar Frontend a GitHub Pages
+  #   needs: build-and-package
+  #   runs-on: ubuntu-latest
+  #   environment:
+  #     name: github-pages
+  #     url: ${{ steps.deployment.outputs.page_url }}
+  #   steps:
+  #     - name: Descargar artefacto Frontend
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: ticketfast-frontend-dist
+  #         path: ./public-dist
+  #     - name: Preparar artefacto para Pages
+  #       uses: actions/upload-pages-artifact@v3
+  #       with:
+  #         path: ./public-dist
+  #     - name: Publicar en GitHub Pages
+  #       id: deployment
+  #       uses: actions/deploy-pages@v4

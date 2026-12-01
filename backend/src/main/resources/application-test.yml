@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ticketfast_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+app:
+  jwt:
+    secret: TicketFastTestSecretKey2026CinemaBoutiqueIMAXSecurity256BitKey!
+    expiration-ms: 3600000
+  reservas:
+    max-asientos: 6
+  seed:
+    enabled: true

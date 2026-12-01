@@ -1,0 +1,49 @@
+name: QA — Compuerta de Calidad (PR hacia main)
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  qa-java-module:
+    name: QA Módulo Java de Calificación
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar y ejecutar suite MainTest
+        run: |
+          mkdir -p ci-cd-java/out
+          javac -encoding UTF-8 -d ci-cd-java/out ci-cd-java/src/Main.java ci-cd-java/test/MainTest.java
+          java -cp ci-cd-java/out MainTest
+
+  qa-backend-gate:
+    name: QA Backend (Seguridad RBAC, JWT y Concurrencia)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Dar permisos de ejecución a Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Ejecutar suite completa y verificación de empaquetado
+        run: ./mvnw -B verify

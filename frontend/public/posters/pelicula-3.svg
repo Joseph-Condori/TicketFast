@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" fill="none">
+  <defs>
+    <style>
+      .core-pulse { animation: corePulse 4s ease-in-out infinite; transform-origin: 400px 385px; }
+      .station-drift { animation: stationDrift 9s ease-in-out infinite; }
+      @keyframes corePulse { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+      @keyframes stationDrift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+      @media (prefers-reduced-motion: reduce) { .core-pulse, .station-drift { animation: none; } }
+    </style>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060609" />
+      <stop offset="56%" stop-color="#220910" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="planet3" cx="50%" cy="64%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.82" />
+      <stop offset="46%" stop-color="#b91c1c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bottomFade3" x1="0" y1="780" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0" />
+      <stop offset="60%" stop-color="#09090b" stop-opacity="0.84" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.98" />
+    </linearGradient>
+    <filter id="glow3" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg3)" />
+  <circle cx="400" cy="720" r="390" fill="url(#planet3)" filter="url(#glow3)" />
+  <path d="M-50 865 Q400 545 850 865" stroke="#ef4444" stroke-width="5" opacity="0.88" />
+  <path d="M-50 888 Q400 575 850 888" stroke="#fbbf24" stroke-width="2" opacity="0.55" />
+  <g class="station-drift">
+    <g transform="translate(400 385) rotate(-22)">
+      <rect x="-175" y="-14" width="350" height="28" rx="8" fill="#e4e4e7" />
+      <rect x="-210" y="-56" width="24" height="112" rx="4" fill="#dc2626" opacity="0.88" />
+      <rect x="186" y="-56" width="24" height="112" rx="4" fill="#dc2626" opacity="0.88" />
+      <rect x="-46" y="-76" width="92" height="152" rx="16" fill="#18181b" stroke="#fbbf24" stroke-width="2.5" />
+    </g>
+    <circle class="core-pulse" cx="400" cy="385" r="20" fill="#ef4444" />
+  </g>
+  <line x1="140" y1="190" x2="275" y2="285" stroke="#ef4444" stroke-opacity="0.55" stroke-width="2" />
+  <line x1="640" y1="225" x2="515" y2="320" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2" />
+  <rect width="800" height="1200" fill="url(#bottomFade3)" />
+  <line x1="230" y1="958" x2="570" y2="958" stroke="#ef4444" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="400" y="1020" text-anchor="middle" fill="#f4f4f5" font-family="system-ui, sans-serif" font-size="50" font-weight="900" letter-spacing="5">HORIZONTE</text>
+  <text x="400" y="1078" text-anchor="middle" fill="#ef4444" font-family="system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="8">CARMESÍ</text>
+  <text x="400" y="1126" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="5">ACCIÓN · AVENTURA · MATEO BENAVIDES</text>
+</svg>

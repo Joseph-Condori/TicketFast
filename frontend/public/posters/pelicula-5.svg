@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" fill="none">
+  <defs>
+    <style>
+      .hud-spin { animation: hudSpin 22s linear infinite; transform-origin: 400px 470px; }
+      .scan-bar { animation: scanBar 4.5s ease-in-out infinite alternate; }
+      @keyframes hudSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes scanBar { 0% { opacity: 0.45; } 100% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .hud-spin, .scan-bar { animation: none; } }
+    </style>
+    <linearGradient id="bg5" x1="0" y1="0" x2="800" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050508" />
+      <stop offset="56%" stop-color="#130e1c" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="hud5" cx="50%" cy="39%" r="44%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bottomFade5" x1="0" y1="780" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0" />
+      <stop offset="60%" stop-color="#09090b" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.98" />
+    </linearGradient>
+    <filter id="glow5" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg5)" />
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <line x1="133" y1="0" x2="133" y2="960" />
+    <line x1="266" y1="0" x2="266" y2="960" />
+    <line x1="400" y1="0" x2="400" y2="960" />
+    <line x1="533" y1="0" x2="533" y2="960" />
+    <line x1="666" y1="0" x2="666" y2="960" />
+    <line x1="0" y1="200" x2="800" y2="200" />
+    <line x1="0" y1="360" x2="800" y2="360" />
+    <line x1="0" y1="520" x2="800" y2="520" />
+    <line x1="0" y1="680" x2="800" y2="680" />
+  </g>
+  <circle cx="400" cy="470" r="330" fill="url(#hud5)" filter="url(#glow5)" />
+  <circle class="hud-spin" cx="400" cy="470" r="245" stroke="#dc2626" stroke-opacity="0.4" stroke-dasharray="14 10" stroke-width="2" />
+  <rect x="175" y="325" width="450" height="285" rx="20" fill="#0d0e14" stroke="#dc2626" stroke-width="2.5" />
+  <text x="400" y="510" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="146" font-weight="900" letter-spacing="10">404</text>
+  <line class="scan-bar" x1="215" y1="370" x2="355" y2="370" stroke="#fbbf24" stroke-width="5" />
+  <circle class="scan-bar" cx="575" cy="370" r="8" fill="#ef4444" />
+  <rect width="800" height="1200" fill="url(#bottomFade5)" />
+  <line x1="230" y1="958" x2="570" y2="958" stroke="#dc2626" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="400" y="1020" text-anchor="middle" fill="#f4f4f5" font-family="system-ui, sans-serif" font-size="48" font-weight="900" letter-spacing="5">CÓDIGO SOMBRA</text>
+  <text x="400" y="1078" text-anchor="middle" fill="#dc2626" font-family="system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="10">404</text>
+  <text x="400" y="1126" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="4">SUSPENSO · TECH · ANDRÉS SALAZAR</text>
+</svg>

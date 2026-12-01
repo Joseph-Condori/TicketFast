@@ -1,0 +1,55 @@
+name: CD — Entrega y Despliegue (main)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  cd-pipeline:
+    name: Validación final, empaquetado y artefactos de despliegue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compilar y ejecutar ci-cd-java con entradas de prueba (18, 16, 20)
+        run: |
+          mkdir -p ci-cd-java/out
+          javac -encoding UTF-8 -d ci-cd-java/out ci-cd-java/src/Main.java ci-cd-java/test/MainTest.java
+          java -cp ci-cd-java/out MainTest
+          printf "18\n16\n20\n" | java -cp ci-cd-java/out Main
+
+      - name: Empaquetar Backend Spring Boot
+        working-directory: backend
+        run: |
+          chmod +x mvnw
+          ./mvnw -B clean package
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Compilar Frontend Angular para producción
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publicar artefactos de despliegue (Backend JAR + Frontend Dist)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ticketfast-release-${{ github.sha }}
+          path: |
+            backend/target/*.jar
+            frontend/dist/**

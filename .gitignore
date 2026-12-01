@@ -1,0 +1,32 @@
+# Compiled class files
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven / Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.properties
+
+# CI-CD Java build outputs
+ci-cd-java/out/
+ci-cd-java/*.class
+ci-cd-java/**/*.class
+
+# Node / Angular Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+.env
+
+GEMINI.md

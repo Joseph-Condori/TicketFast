@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ticketfast}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:ticketfast_user}
+    password: ${DB_PASSWORD:ticketfast_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}

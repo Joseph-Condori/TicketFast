@@ -1,0 +1,29 @@
+#!/bin/sh
+# Maven Wrapper script compatible con Linux/macOS/GitHub Actions (sin binario en repo)
+set -e
+
+MAVEN_VERSION="3.9.9"
+DIST_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.zip"
+WRAPPER_DIR="${HOME}/.m2/wrapper/dists/apache-maven-${MAVEN_VERSION}"
+MVN_BIN="${WRAPPER_DIR}/apache-maven-${MAVEN_VERSION}/bin/mvn"
+
+if command -v mvn >/dev/null 2>&1; then
+  exec mvn "$@"
+fi
+
+if [ ! -x "$MVN_BIN" ]; then
+  mkdir -p "$WRAPPER_DIR"
+  TMP_ZIP="${WRAPPER_DIR}/apache-maven-${MAVEN_VERSION}-bin.zip"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$DIST_URL" -o "$TMP_ZIP"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$DIST_URL" -O "$TMP_ZIP"
+  else
+    echo "Error: se requiere curl o wget para descargar Maven ${MAVEN_VERSION}" >&2
+    exit 1
+  fi
+  unzip -q -o "$TMP_ZIP" -d "$WRAPPER_DIR"
+  rm -f "$TMP_ZIP"
+fi
+
+exec "$MVN_BIN" "$@"

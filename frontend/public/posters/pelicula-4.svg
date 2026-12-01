@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" fill="none">
+  <defs>
+    <style>
+      .mist-drift { animation: mistDrift 10s ease-in-out infinite alternate; }
+      .firefly { animation: fireflyGlow 3.8s ease-in-out infinite alternate; }
+      @keyframes mistDrift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+      @keyframes fireflyGlow { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .mist-drift, .firefly { animation: none; } }
+    </style>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050a10" />
+      <stop offset="55%" stop-color="#0e1e2b" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="aura4" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.52" />
+      <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bottomFade4" x1="0" y1="780" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0" />
+      <stop offset="60%" stop-color="#09090b" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.98" />
+    </linearGradient>
+    <filter id="fog4" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg4)" />
+  <circle cx="400" cy="530" r="340" fill="url(#aura4)" filter="url(#fog4)" />
+  <circle cx="400" cy="315" r="88" fill="#fef3c7" opacity="0.16" />
+  <polygon points="75,860 155,320 235,860" fill="#08131c" />
+  <polygon points="195,860 295,250 395,860" fill="#060f16" />
+  <polygon points="405,860 505,270 605,860" fill="#08131c" />
+  <polygon points="565,860 655,345 745,860" fill="#060f16" />
+  <ellipse class="mist-drift" cx="400" cy="790" rx="340" ry="52" fill="#99f6e4" opacity="0.12" filter="url(#fog4)" />
+  <path d="M332 688 L370 598 L400 638 L430 598 L468 688 L400 764 Z" fill="#f59e0b" opacity="0.94" />
+  <circle cx="378" cy="674" r="5.5" fill="#09090b" />
+  <circle cx="422" cy="674" r="5.5" fill="#09090b" />
+  <g class="firefly" fill="#fde68a">
+    <circle cx="250" cy="480" r="4" />
+    <circle cx="545" cy="440" r="4.5" />
+    <circle cx="320" cy="390" r="3" />
+    <circle cx="488" cy="545" r="3.5" />
+    <circle cx="195" cy="605" r="3" />
+  </g>
+  <rect width="800" height="1200" fill="url(#bottomFade4)" />
+  <line x1="230" y1="958" x2="570" y2="958" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="400" y="1016" text-anchor="middle" fill="#f4f4f5" font-family="system-ui, sans-serif" font-size="40" font-weight="900" letter-spacing="4">CRÓNICAS DEL</text>
+  <text x="400" y="1074" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="42" font-weight="900" letter-spacing="5">BOSQUE DE NIEBLA</text>
+  <text x="400" y="1126" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="4">ANIMACIÓN · FANTASÍA · CAMILA QUIROZ</text>
+</svg>
